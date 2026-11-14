@@ -1,0 +1,53 @@
+{
+  "rev": 0,
+  "events": [
+    {
+      "id": "seed0000001",
+      "title": "Heimspiel Dartfüchse",
+      "date": "2026-11-13",
+      "endDate": "",
+      "allDay": false,
+      "start": "18:30",
+      "end": "",
+      "description": "",
+      "repeat": "none",
+      "until": ""
+    },
+    {
+      "id": "seed0000002",
+      "title": "Heimspiel Croatia Flyer",
+      "date": "2026-11-14",
+      "endDate": "",
+      "allDay": false,
+      "start": "19:00",
+      "end": "",
+      "description": "",
+      "repeat": "none",
+      "until": ""
+    },
+    {
+      "id": "seed0000003",
+      "title": "Sparclubauszahlung",
+      "date": "2026-11-28",
+      "endDate": "",
+      "allDay": false,
+      "start": "18:00",
+      "end": "",
+      "description": "",
+      "repeat": "none",
+      "until": ""
+    },
+    {
+      "id": "seed0000004",
+      "title": "Heimspiel 26er",
+      "date": "2026-11-29",
+      "endDate": "",
+      "allDay": false,
+      "start": "15:30",
+      "end": "",
+      "description": "",
+      "repeat": "none",
+      "until": ""
+    }
+  ]
+}

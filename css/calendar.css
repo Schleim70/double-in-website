@@ -1,0 +1,239 @@
+/* Eigener Kalender – gilt für Desktop (.calendar-card) und Mobil (.mobile-calendar-wrap) */
+.di-cal {
+  --cal-bg: #0e202f;
+  --cal-line: rgba(143, 195, 255, 0.16);
+  --cal-text: #eaf6ff;
+  --cal-muted: #9db9cf;
+  --cal-accent: #62b7f4;
+  --cal-accent-strong: #a9d8ff;
+  box-sizing: border-box;
+  color: var(--cal-text);
+  display: grid;
+  font-family: "Roboto", Arial, Helvetica, sans-serif;
+  gap: 0;
+  grid-template-columns: minmax(0, 1fr);
+  text-align: left;
+}
+
+.di-cal *,
+.di-cal *::before,
+.di-cal *::after { box-sizing: border-box; }
+
+.di-cal button { font-family: inherit; }
+
+.di-cal-main { min-width: 0; padding: 14px; }
+
+/* Kopf mit Monatsname und Pfeilen */
+.di-cal-head {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.di-cal-title {
+  color: #fff;
+  flex: 1;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 0;
+  text-align: center;
+}
+
+.di-cal-nav,
+.di-cal-today,
+.di-cal-all {
+  align-items: center;
+  background: rgba(14, 32, 47, 0.94);
+  border: 1px solid rgba(143, 195, 255, 0.44);
+  border-radius: 10px;
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.di-cal-nav { height: 40px; padding: 0; width: 40px; }
+.di-cal-nav svg { fill: none; height: 20px; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.5; width: 20px; }
+.di-cal-today, .di-cal-all { font-size: 0.9rem; font-weight: 700; height: 40px; padding: 0 14px; }
+
+.di-cal-nav:hover,
+.di-cal-today:hover,
+.di-cal-all:hover {
+  background-color: #17415d;
+  border-color: rgba(143, 195, 255, 0.82);
+  transform: translateY(-1px);
+}
+
+.di-cal button:focus-visible {
+  outline: 2px solid rgba(207, 230, 250, 0.92);
+  outline-offset: 2px;
+}
+
+/* Wochentage + Raster */
+.di-cal-weekdays,
+.di-cal-grid {
+  display: grid;
+  gap: 4px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.di-cal-weekdays span {
+  color: var(--cal-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 4px 0 6px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.di-cal-grid { grid-auto-rows: 1fr; }
+
+.di-cal-day {
+  align-items: stretch;
+  aspect-ratio: 1 / 1;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: var(--cal-text);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 5px 4px 4px;
+  position: relative;
+  text-align: left;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.di-cal-day:hover { background: rgba(98, 183, 244, 0.14); border-color: rgba(143, 195, 255, 0.4); }
+.di-cal-day.is-outside { opacity: 0.38; }
+.di-cal-day.has-events { background: rgba(98, 183, 244, 0.1); }
+.di-cal-day.is-selected { background: rgba(98, 183, 244, 0.26); border-color: var(--cal-accent-strong); }
+
+.di-cal-num {
+  align-items: center;
+  align-self: flex-start;
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 0.9rem;
+  font-weight: 700;
+  height: 24px;
+  justify-content: center;
+  min-width: 24px;
+  padding: 0 4px;
+}
+
+.di-cal-day.is-today .di-cal-num { background: var(--cal-accent); color: #07202f; }
+
+/* Termin-Anzeige im Raster: Punkte (klein) oder Titel (groß) */
+.di-cal-chips { display: none; flex-direction: column; gap: 2px; min-width: 0; }
+.di-cal-chip,
+.di-cal-more {
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow: hidden;
+  padding: 1px 5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.di-cal-chip {
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  display: -webkit-box;
+  line-clamp: 2;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.di-cal-chip { background: rgba(98, 183, 244, 0.28); color: #e4f3ff; }
+.di-cal-more { color: var(--cal-muted); padding-left: 2px; }
+
+.di-cal-dots { bottom: 6px; display: flex; gap: 3px; justify-content: center; left: 0; position: absolute; right: 0; }
+.di-cal-dots i { background: var(--cal-accent-strong); border-radius: 50%; display: block; height: 6px; width: 6px; }
+
+.di-cal-status {
+  color: var(--cal-muted);
+  font-size: 0.95rem;
+  margin: 12px 0 0;
+  text-align: center;
+}
+.di-cal-status.is-error { color: #ffd0a8; }
+.di-cal-status[hidden] { display: none; }
+
+/* Terminliste */
+.di-cal-side {
+  background: rgba(0, 0, 0, 0.12);
+  border-top: 1px solid var(--cal-line);
+  min-width: 0;
+  padding: 16px 14px 18px;
+}
+
+.di-cal-side-title { color: #fff; font-size: 1.05rem; font-weight: 800; margin: 0 0 10px; }
+.di-cal-all { font-size: 0.85rem; height: 34px; margin: 0 0 12px; padding: 0 12px; }
+.di-cal-all[hidden] { display: none; }
+
+.di-cal-date {
+  color: var(--cal-accent-strong);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 16px 0 6px;
+  text-transform: uppercase;
+}
+.di-cal-date:first-child { margin-top: 0; }
+
+.di-cal-event {
+  background: rgba(98, 183, 244, 0.08);
+  border-left: 3px solid var(--cal-accent);
+  border-radius: 8px;
+  margin: 0 0 8px;
+  padding: 9px 12px;
+}
+
+.di-cal-event p { margin: 0; }
+.di-cal-event-time { color: var(--cal-accent-strong); font-size: 0.85rem; font-weight: 700; }
+.di-cal-event-title { color: #fff; font-size: 1.02rem; font-weight: 800; line-height: 1.3; margin: 2px 0 0; overflow-wrap: anywhere; }
+.di-cal-event-text { color: #d6e6f3; font-size: 0.92rem; line-height: 1.45; margin-top: 6px !important; overflow-wrap: anywhere; white-space: pre-line; }
+.di-cal-empty { color: var(--cal-muted); margin: 0; }
+
+/* Mobil */
+.mobile-calendar-wrap .di-cal { width: 100%; }
+.mobile-calendar-wrap .di-cal-main { padding: 12px 10px; }
+.mobile-calendar-wrap .di-cal-title { font-size: 1.1rem; }
+.mobile-calendar-wrap .di-cal-day { padding: 3px 2px; }
+.mobile-calendar-wrap .di-cal-num { font-size: 0.85rem; height: 22px; min-width: 22px; }
+
+/* Desktop: Kalender links, Terminliste rechts, Liste scrollt in der Karte */
+@media screen and (min-width: 900px) {
+  .calendar-card .di-cal {
+    grid-template-columns: minmax(0, 1.65fr) minmax(250px, 1fr);
+    height: 100%;
+  }
+
+  .calendar-card .di-cal-main {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 16px 18px;
+  }
+
+  .calendar-card .di-cal-grid { flex: 1; min-height: 0; grid-template-rows: repeat(var(--rows, 6), minmax(0, 1fr)); }
+  .calendar-card .di-cal-day { aspect-ratio: auto; min-height: 0; }
+  .calendar-card .di-cal-chips { display: flex; }
+  .calendar-card .di-cal-dots { display: none; }
+
+  .calendar-card .di-cal-side {
+    border-left: 1px solid var(--cal-line);
+    border-top: 0;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 18px 16px;
+  }
+}

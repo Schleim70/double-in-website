@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Kalender verwalten - Double In</title>
+<link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+<div class="adm-wrap">
+  <header class="adm-top">
+    <img src="../assets/images/logo.png" alt="" class="adm-logo">
+    <div>
+      <p class="adm-kicker">Double In</p>
+      <h1>Kalender verwalten</h1>
+    </div>
+  </header>
+
+  <noscript><p class="adm-msg is-error">Bitte JavaScript aktivieren, sonst funktioniert diese Seite nicht.</p></noscript>
+
+  <p class="adm-msg" id="loading">Wird geladen …</p>
+
+  <!-- Anmeldung -->
+  <section class="adm-card" id="login" hidden>
+    <h2>Anmelden</h2>
+    <form id="login-form" autocomplete="on">
+      <label for="password">Passwort</label>
+      <input type="password" id="password" name="password" autocomplete="current-password" required>
+      <button type="submit" class="adm-btn is-primary is-big">Anmelden</button>
+    </form>
+    <p class="adm-msg is-error" id="login-error" role="alert" hidden></p>
+  </section>
+
+  <!-- Verwaltung -->
+  <section id="manager" hidden>
+    <div class="adm-actions">
+      <button type="button" class="adm-btn is-primary is-big" id="new-btn">+ Neuer Termin</button>
+      <a class="adm-btn" href="../pages/Infos.html" target="_blank" rel="noopener">Kalender auf der Webseite ansehen</a>
+      <button type="button" class="adm-btn is-quiet" id="logout-btn">Abmelden</button>
+    </div>
+
+    <p class="adm-msg" id="status" role="status" hidden></p>
+
+    <!-- Formular (Neu / Bearbeiten) -->
+    <form class="adm-card" id="event-form" hidden novalidate>
+      <h2 id="form-title">Neuer Termin</h2>
+
+      <label for="f-title">Was findet statt? <span class="adm-req">*</span></label>
+      <input type="text" id="f-title" maxlength="120" placeholder="z. B. Dart-Abend" required>
+
+      <label for="f-date">Datum <span class="adm-req">*</span></label>
+      <input type="date" id="f-date" required>
+
+      <label class="adm-check"><input type="checkbox" id="f-allday"> Ganztägig (keine bestimmte Uhrzeit)</label>
+
+      <div class="adm-row" id="time-row">
+        <div>
+          <label for="f-start">Beginn (Uhrzeit) <span class="adm-req">*</span></label>
+          <input type="time" id="f-start">
+        </div>
+        <div>
+          <label for="f-end">Ende (Uhrzeit, kann leer bleiben)</label>
+          <input type="time" id="f-end">
+        </div>
+      </div>
+
+      <label for="f-enddate">Geht über mehrere Tage? Dann hier das letzte Datum wählen (sonst leer lassen)</label>
+      <input type="date" id="f-enddate">
+
+      <label for="f-desc">Beschreibung (kann leer bleiben)</label>
+      <textarea id="f-desc" rows="4" maxlength="2000" placeholder="z. B. Eintritt frei, alle sind willkommen"></textarea>
+
+      <label for="f-repeat">Wiederholung</label>
+      <select id="f-repeat">
+        <option value="none">Einmalig</option>
+        <option value="weekly">Jede Woche am gleichen Wochentag</option>
+      </select>
+
+      <div id="until-row" hidden>
+        <label for="f-until">Wiederholen bis (leer lassen = ohne Ende)</label>
+        <input type="date" id="f-until">
+      </div>
+
+      <p class="adm-msg is-error" id="form-error" role="alert" hidden></p>
+
+      <div class="adm-actions">
+        <button type="submit" class="adm-btn is-primary is-big" id="save-btn">Speichern</button>
+        <button type="button" class="adm-btn" id="cancel-btn">Abbrechen</button>
+      </div>
+    </form>
+
+    <!-- Liste -->
+    <section class="adm-card" id="list-card">
+      <div class="adm-list-head">
+        <h2>Eingetragene Termine</h2>
+        <label class="adm-check"><input type="checkbox" id="show-past"> Vergangene anzeigen</label>
+      </div>
+      <div id="event-list"></div>
+    </section>
+  </section>
+</div>
+<script src="../js/admin.js"></script>
+</body>
+</html>

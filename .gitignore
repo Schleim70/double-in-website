@@ -4,3 +4,10 @@
 
 # Local scratch work and temporary visual inspection assets
 work/
+
+# Kalender: Passwort und Live-Termine liegen nur auf dem Server
+api/config.php
+api/data/events.json
+api/data/attempts.json
+api/data/.lock
+api/data/*.tmp
