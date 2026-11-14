@@ -22,28 +22,36 @@ Jede Änderung ist **sofort** auf der Webseite sichtbar. Alles, was eingetragen 
 
 Vergangene Termine verschwinden automatisch aus der Anzeige; in der Verwaltung sieht man sie mit dem Haken „Vergangene anzeigen“.
 
-## Teil 2: Einmalige Einrichtung (nur einmal, vom Webseiten-Betreuer)
+## Teil 2: Einrichtung auf dem Server (nur einmal, vom Webseiten-Betreuer)
 
-Voraussetzung: Der Webspace unterstützt **PHP 8.1 oder neuer** (bei fast allen Anbietern der Fall).
+Server: Linux-VPS mit nginx, Webseite in `/var/www/double-in`, Update wie bei den anderen Seiten per `git pull`.
 
-1. Die Ordner `api/`, `admin/`, `css/`, `js/` und `pages/` sowie `index.html` per FTP auf den Webspace hochladen (wie bisher).
-2. Im Ordner `api/` die Datei `config.example.php` kopieren, die Kopie **`config.php`** nennen und darin das Passwort ändern (mindestens 10 Zeichen). Dieses Passwort bekommen die Eltern.
-3. Den Ordner `api/data/` auf dem Server **beschreibbar** machen (im FTP-Programm: Rechte/Berechtigungen `755`, falls Speichern nicht klappt `775`).
-4. `/admin/` aufrufen und anmelden – fertig. Die Start-Termine aus `api/data/events.seed.json` sind dann schon eingetragen; nach dem ersten Speichern gelten nur noch die Termine auf dem Server.
+1. **Programme installieren:** `sudo apt update && sudo apt install -y php-fpm rsync`
+2. **Webseite veröffentlichen:** `cd ~/apps/double-in-website && git pull && bash deploy/publish.sh`
+3. **nginx für PHP einrichten** (nur der Kalender nutzt PHP, alles andere wird gesperrt):
+   `sudo cp deploy/nginx-php.conf /etc/nginx/snippets/double-in-php.conf`
+   Dann in `/etc/nginx/sites-available/double-in.de` im Block mit `listen 443` unter `index index.html;` die Zeile `include snippets/double-in-php.conf;` einfügen.
+   Prüfen und laden: `sudo nginx -t && sudo systemctl reload nginx`
+4. **Speicherordner für die Termine** (außerhalb der Webseite, überlebt jedes Update):
+   `sudo mkdir -p /var/www/double-in-data && sudo chown www-data:www-data /var/www/double-in-data && sudo chmod 750 /var/www/double-in-data`
+5. **Passwort festlegen:** Datei `/var/www/double-in/api/config.php` anlegen (Vorlage: `api/config.example.php`) mit
+   `ADMIN_PASSWORD` (mind. 10 Zeichen, ohne `'` und `\`) und `DATA_DIR = '/var/www/double-in-data'`.
+   Danach: `sudo chgrp www-data /var/www/double-in/api/config.php && sudo chmod 640 /var/www/double-in/api/config.php`
+6. **Testen:** `https://double-in.de/admin/` öffnen und anmelden. Außerdem müssen diese beiden Adressen **404** liefern: `/api/config.example.php` und `/api/data/events.seed.json`.
 
-**Wichtig beim Aktualisieren der Webseite:**
-- `api/config.php` (Passwort) und `api/data/events.json` (die eingetragenen Termine) liegen nur auf dem Server. Diese Dateien beim Hochladen **nie überschreiben oder löschen**.
-- Der Ordner `api/data/` hat eine `.htaccess`-Datei, die den direkten Zugriff sperrt. Sie muss mit hochgeladen werden. (Funktioniert bei Apache-Webspace; bei nginx bitte den Anbieter fragen.)
+**Spätere Updates:** `cd ~/apps/double-in-website && git pull && bash deploy/publish.sh` – Passwort (`api/config.php`) und Termine (`/var/www/double-in-data`) werden nie angefasst.
 
-Sicherheit: Nach 5 falschen Passwörtern ist die Anmeldung 15 Minuten gesperrt. Läuft die Seite über `https://`, ist die Verbindung verschlüsselt – das sollte aktiv sein.
+**Sicherung der Termine:** `sudo cp /var/www/double-in-data/events.json ~/events-backup.json`
+
+Sicherheit: Nach 5 falschen Passwörtern ist die Anmeldung 15 Minuten gesperrt. Die Seite läuft über `https://`, die Verbindung ist also verschlüsselt.
 
 ## Wenn etwas nicht klappt
 
 | Problem | Lösung |
 | --- | --- |
 | „Die Verwaltung ist noch nicht eingerichtet“ | `api/config.php` fehlt oder das Passwort ist noch der Platzhalter / zu kurz. |
-| „Die Verbindung zum Server hat nicht geklappt“ | Läuft PHP auf dem Webspace? Die Seite lässt sich nicht von der lokalen Festplatte öffnen, nur vom Server. |
-| „Speichern fehlgeschlagen … Dateirechte“ | Ordner `api/data/` beschreibbar machen (Teil 2, Schritt 3). |
+| „Die Verbindung zum Server hat nicht geklappt“ | Läuft PHP (Teil 2, Schritte 1 und 3)? Die Seite lässt sich nicht von der lokalen Festplatte öffnen, nur vom Server. |
+| „Speichern fehlgeschlagen … Schreibrechte“ | Speicherordner prüfen (Teil 2, Schritt 4): muss `www-data` gehören. |
 | „Der Kalender wurde inzwischen von jemand anderem geändert“ | Zwei Personen haben gleichzeitig bearbeitet. Seite neu laden und die Änderung nochmal eintragen. |
-| Passwort vergessen | In `api/config.php` ein neues setzen. |
-| Alle Termine sind weg | Wurde `api/data/events.json` beim Hochladen überschrieben? Backup einspielen. Empfehlung: diese Datei gelegentlich herunterladen. |
+| Passwort vergessen | In `/var/www/double-in/api/config.php` ein neues setzen. |
+| Alle Termine sind weg | Backup zurückkopieren: `/var/www/double-in-data/events.json`. |
