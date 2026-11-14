@@ -14,7 +14,13 @@ const MAX_EVENTS = 1000;
 const MAX_FAILED_LOGINS = 5;
 const LOCK_SECONDS = 900;
 
-$dataDir = __DIR__ . '/data';
+// Einstellungen (Passwort, optional Speicherort) – Datei liegt nur auf dem Server
+$configFile = __DIR__ . '/config.php';
+if (is_file($configFile)) require $configFile;
+
+// Speicherort der Termine: standardmäßig api/data. Besser außerhalb der Webseite
+// (DATA_DIR in config.php), dann überlebt er jedes Update und ist nie direkt abrufbar.
+$dataDir = defined('DATA_DIR') && DATA_DIR !== '' ? rtrim((string) DATA_DIR, '/') : __DIR__ . '/data';
 $eventsFile = $dataDir . '/events.json';
 $attemptsFile = $dataDir . '/attempts.json';
 
@@ -127,7 +133,7 @@ function sanitize_event(mixed $e, int $index): array
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 // Solange noch nie gespeichert wurde, werden die mitgelieferten Start-Termine gezeigt.
-$seedFile = $dataDir . '/events.seed.json';
+$seedFile = __DIR__ . '/data/events.seed.json';
 $store = is_file($eventsFile) ? read_json_file($eventsFile, ['rev' => 0, 'events' => []]) : read_json_file($seedFile, ['rev' => 0, 'events' => []]);
 $events = is_array($store['events'] ?? null) ? $store['events'] : [];
 $rev = (int) ($store['rev'] ?? 0);
@@ -137,8 +143,6 @@ if ($method === 'GET' && ($_GET['action'] ?? '') === '') {
 }
 
 // ---- ab hier: Admin-Funktionen ----
-$configFile = __DIR__ . '/config.php';
-if (is_file($configFile)) require $configFile;
 $password = defined('ADMIN_PASSWORD') ? (string) ADMIN_PASSWORD : '';
 $configured = strlen($password) >= 10 && $password !== 'HIER-EIN-EIGENES-PASSWORT';
 
@@ -211,7 +215,7 @@ if ($action === 'save') {
         respond(422, ['error' => $ex->getMessage()]);
     }
 
-    if (!is_dir($dataDir) && !@mkdir($dataDir, 0755, true)) respond(500, ['error' => 'Der Ordner api/data fehlt und konnte nicht angelegt werden.']);
+    if (!is_dir($dataDir) && !@mkdir($dataDir, 0755, true)) respond(500, ['error' => 'Der Speicherordner für die Termine fehlt und konnte nicht angelegt werden.']);
     $lock = @fopen($dataDir . '/.lock', 'c');
     if (!$lock || !flock($lock, LOCK_EX)) respond(500, ['error' => 'Speichern gerade nicht möglich. Bitte noch einmal versuchen.']);
     $current = is_file($eventsFile) ? read_json_file($eventsFile, ['rev' => 0, 'events' => []]) : read_json_file($seedFile, ['rev' => 0, 'events' => []]);
@@ -224,7 +228,7 @@ if ($action === 'save') {
     $tmp = $eventsFile . '.tmp';
     $ok = file_put_contents($tmp, $json, LOCK_EX) !== false && rename($tmp, $eventsFile);
     flock($lock, LOCK_UN);
-    if (!$ok) respond(500, ['error' => 'Speichern fehlgeschlagen. Bitte Dateirechte von api/data prüfen.']);
+    if (!$ok) respond(500, ['error' => 'Speichern fehlgeschlagen. Bitte Schreibrechte des Speicherordners prüfen.']);
     respond(200, ['rev' => $newRev, 'events' => $clean]);
 }
 
