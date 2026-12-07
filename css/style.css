@@ -1434,3 +1434,20 @@ color: rgba(0, 150, 255, 0.8);
   .desktop-view { display: contents !important; }
   .mobile-view { display: none !important; }
 }
+
+/* Datenschutz */
+.privacy-text {
+  display: grid;
+  gap: 16px;
+  margin: 0 auto;
+  max-width: 1060px;
+}
+
+.privacy-text .impressum-card { padding: 22px 26px; }
+.privacy-text h2 { font-family: "Roboto", Arial, sans-serif; font-size: 1.2rem; margin: 0 0 10px; }
+.privacy-text p { color: rgba(255, 255, 255, 0.85); font-family: "Roboto", Arial, sans-serif; font-size: 1rem; line-height: 1.6; margin: 0; }
+.privacy-text p + p { margin-top: 10px; }
+.privacy-text a { color: #93d7ff; }
+
+.sidebar-legal { font-size: 0.9rem; margin: 0; padding: 14px 0 20px; text-align: center; }
+.sidebar-legal a { color: rgba(255, 255, 255, 0.8); }

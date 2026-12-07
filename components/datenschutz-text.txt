@@ -1,0 +1,39 @@
+<div class="privacy-text">
+  <div class="impressum-card">
+    <h2>Verantwortlicher</h2>
+    <p>Michael Friedrich, Double In<br>Horststraße 66, 47137 Duisburg<br>Telefon: <a href="tel:020336958666">0203 36958666</a><br>E-Mail: <a href="mailto:double-in@gmx.de">double-in@gmx.de</a></p>
+  </div>
+  <div class="impressum-card">
+    <h2>Das Wichtigste in Kürze</h2>
+    <p>Diese Webseite nutzt keine Werbung, keine Besucherstatistik und keine Tracking-Cookies. Es gibt kein Kontaktformular und kein Benutzerkonto für Gäste.</p>
+  </div>
+  <div class="impressum-card">
+    <h2>Aufruf der Webseite</h2>
+    <p>Beim Aufruf überträgt dein Browser automatisch Daten an unseren Server: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, zuvor besuchte Seite (falls übermittelt) sowie Angaben zu Browser und Betriebssystem. Die IP-Adresse wird benötigt, um dir die Seite auszuliefern. Die Daten werden in Protokolldateien gespeichert, um Fehler und Angriffe zu erkennen, und in der Regel nach 14 Tagen gelöscht.</p>
+    <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse ist der sichere und fehlerfreie Betrieb der Webseite.</p>
+  </div>
+  <div class="impressum-card">
+    <h2>Hosting</h2>
+    <p>Die Webseite liegt auf einem Server der netcup GmbH, Karlsruhe. Die oben genannten Daten werden dort in unserem Auftrag verarbeitet.</p>
+  </div>
+  <div class="impressum-card">
+    <h2>Cookies</h2>
+    <p>Beim normalen Besuch werden keine Cookies gesetzt. Nur die interne Verwaltungsseite des Kalenders setzt ein technisch notwendiges Cookie für die Anmeldung („doublein_admin“). Es wird beim Schließen des Browsers gelöscht. Bei falschen Anmeldeversuchen wird dort außerdem ein aus der IP-Adresse berechneter Wert gespeichert, um weitere Versuche für 15 Minuten zu sperren. Ältere Einträge werden bei späteren Fehlversuchen entfernt.</p>
+    <p>Rechtsgrundlagen sind § 25 Abs. 2 Nr. 2 TDDDG und Art. 6 Abs. 1 lit. f DSGVO (Schutz der Verwaltung vor unbefugtem Zugriff).</p>
+  </div>
+  <div class="impressum-card">
+    <h2>Kontakt per Telefon oder E-Mail</h2>
+    <p>Wenn du uns kontaktierst, verarbeiten wir deine Angaben, um dein Anliegen zu beantworten. Wir löschen sie, sobald sie nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten bestehen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (z. B. bei Reservierungen) oder lit. f DSGVO (Beantwortung von Anfragen).</p>
+  </div>
+  <div class="impressum-card">
+    <h2>Links zu anderen Anbietern</h2>
+    <p>Wir verlinken auf Facebook, Instagram, Google Maps und den MSV-Shop. Es sind einfache Links: Erst wenn du sie anklickst, werden Daten an den jeweiligen Anbieter übertragen. Dort gelten dessen Datenschutzhinweise.</p>
+  </div>
+  <div class="impressum-card">
+    <h2>Deine Rechte</h2>
+    <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit (Art. 15 bis 18 und 20 DSGVO). Eine Nachricht an die oben genannten Kontaktdaten genügt.</p>
+    <p><strong>Widerspruchsrecht: Du kannst der Verarbeitung, die auf Art. 6 Abs. 1 lit. f DSGVO beruht, aus Gründen deiner besonderen Situation jederzeit widersprechen (Art. 21 DSGVO).</strong></p>
+    <p>Du kannst dich außerdem bei einer Datenschutzaufsicht beschweren, zum Beispiel bei der Landesbeauftragten für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (<a href="https://www.ldi.nrw.de" target="_blank" rel="noopener noreferrer">www.ldi.nrw.de</a>).</p>
+    <p>Stand: Dezember 2026</p>
+  </div>
+</div>
